@@ -100,7 +100,6 @@ footer{font-size:13px;color:var(--sub);padding:0 0 40px}
 </style>
 <main><div class="wrap">
   <div class="list" id="list"></div>
-  <button class="more" id="more" type="button" hidden>더 보기</button>
   <p class="empty" id="empty" hidden>조건에 맞는 혜택이 없습니다. 검색어나 지역을 바꿔 보세요.</p>
 </div></main>
 <footer><div class="wrap">자료: 가족친화인증기업 유형별 인센티브 세부목록(인증기업 근로자와 가족을 위한 인센티브). 혜택 내용과 기간은 업체 사정에 따라 바뀔 수 있으니 이용 전에 업체에 확인하세요.</div></footer>
@@ -187,15 +186,12 @@ let cur = [];
 function render() {
   cur = filtered();
   $('count').textContent = `${cur.length}곳`;
-  $('list').innerHTML = cur.slice(0, st.shown).map(card).join('');
-  $('more').hidden = cur.length <= st.shown;
-  $('more').textContent = `더 보기 (${cur.length - st.shown}곳 남음)`;
+  $('list').innerHTML = cur.map(card).join('');
   $('empty').hidden = cur.length > 0;
 }
 chips($('regions'), REG, 'r');
 $('q').addEventListener('input', e => { st.q = e.target.value.trim(); st.shown = 40; $('clr').hidden = !e.target.value; render(); });
 $('clr').onclick = () => { $('q').value = ''; st.q = ''; $('clr').hidden = true; render(); $('q').focus(); };
-$('more').onclick = () => { st.shown += 60; render(); };
 
 function showPass(on) {
   $('pass').classList.toggle('on', on);
